@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 Kluczowe Badania - Benefit Rowerowy dla HR</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .studies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .study-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .study-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .study-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .study-title {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .study-source {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .source-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .source-text {
+            color: #2c3e50;
+            margin-top: 5px;
+        }
+        
+        .key-findings {
+            margin-bottom: 25px;
+        }
+        
+        .finding-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .finding-item:hover {
+            background: #e8f4fd;
+        }
+        
+        .finding-icon {
+            width: 40px;
+            height: 40px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .finding-icon::after {
+            content: '✓';
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .finding-text {
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 25px;
+        }
+        
+        .impact-bar {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .impact-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .impact-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        
+        .summary-title {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .roi-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e8f4fd);
+            border-radius: 15px;
+        }
+        
+        .roi-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        
+        .roi-label {
+            color: #7f8c8d;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .studies-grid {
+                grid-template-columns: 1fr;
+            }
+            .roi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚴 4 Kluczowe Badania Naukowe</h1>
+            <div class="subtitle">Benefit Rowerowy - Wpływ na Produktywność i Zdrowie Pracowników</div>
+        </div>
+
+        <div class="studies-grid">
+            <!-- Badanie 1: Johnson & Johnson + Meta-analiza 2024 -->
+            <div class="study-card">
+                <div class="study-number">1</div>
+                <div class="study-title">Wzrost Produktywności i ROI</div>
+                
+                <div class="study-source">
+                    <div class="source-label">ŹRÓDŁO:</div>
+                    <div class="source-text">
+                        <strong>Johnson & Johnson Corporate Wellness Study</strong><br>
+                        Meta-analiza 40 badań RCT (2024)<br>
+                        Harvard Business Review (2024)
+                    </div>
+                </div>
+
+                <div class="key-findings">
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">15% wzrost produktywności</span> u pracowników-rowerzystów</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">27% mniej błędów</span> w zadaniach wymagających koncentracji</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text">ROI: <span class="highlight">2.71$ za każdy wydany 1$</span></div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">250 mln $ oszczędności</span> w ciągu 10 lat (J&J)</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="productivityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Badanie 2: UK Biobank - Zdrowie Psychiczne -->
+            <div class="study-card">
+                <div class="study-number">2</div>
+                <div class="study-title">Zdrowie Psychiczne i BDNF</div>
+                
+                <div class="study-source">
+                    <div class="source-label">ŹRÓDŁO:</div>
+                    <div class="source-text">
+                        <strong>UK Biobank Study (2024)</strong><br>
+                        240,547 pracowników przez 13.67 lat<br>
+                        Nature Translational Psychiatry<br>
+                        Chen et al., Meta-analiza BDNF (2024)
+                    </div>
+                </div>
+
+                <div class="key-findings">
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">22.5% redukcja ryzyka depresji</span></div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">21.9% redukcja ryzyka lęku</span></div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text">Wzrost BDNF wspierający <span class="highlight">neurogenezę i pamięć</span></div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">15-20% poprawa funkcji kognitywnych</span> po 6 miesiącach</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="mentalHealthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Badanie 3: Absencja chorobowa -->
+            <div class="study-card">
+                <div class="study-number">3</div>
+                <div class="study-title">Redukcja Absencji Chorobowej</div>
+                
+                <div class="study-source">
+                    <div class="source-label">ŹRÓDŁO:</div>
+                    <div class="source-text">
+                        <strong>Fińskie Badanie Zdrowia Zawodowego</strong><br>
+                        28,485 pracowników miejskich<br>
+                        Longitudinal Occupational Health Study (2024)<br>
+                        Szkockie dane: 378,253 uczestników
+                    </div>
+                </div>
+
+                <div class="key-findings">
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">4.5 mniej dni chorobowych</span> rocznie na osobę</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">28% mniej zwolnień</span> vs firmy bez programów wellness</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">18% redukcja absencji 10+ dni</span></div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">15.1% mniej recept</span> na antydepresanty</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="absenceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Badanie 4: Motywacja i zaangażowanie -->
+            <div class="study-card">
+                <div class="study-number">4</div>
+                <div class="study-title">Motywacja i Zaangażowanie w Pracę</div>
+                
+                <div class="study-source">
+                    <div class="source-label">ŹRÓDŁO:</div>
+                    <div class="source-text">
+                        <strong>Hendriksen et al., Holandia (2023)</strong><br>
+                        Martin, Goryakin & Suhrcke, UK (2023)<br>
+                        Wild & Woodward, Nowa Zelandia (2024)<br>
+                        Meta-analiza grywalizacji (2024)
+                    </div>
+                </div>
+
+                <div class="key-findings">
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">15% wyższa motywacja wewnętrzna</span> do pracy</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">10% wzrost produktywności</span> (ocena przełożonych)</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text"><span class="highlight">9% wyższy dobrostan</span> (WHO-5 Index)</div>
+                    </div>
+                    <div class="finding-item">
+                        <div class="finding-icon"></div>
+                        <div class="finding-text">Grywalizacja: <span class="highlight">40% wzrost adopcji</span> z udziałem liderów</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="motivationChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-title">📊 Podsumowanie ROI dla Firmy</div>
+            <div class="roi-grid">
+                <div class="roi-item">
+                    <span class="roi-value">3.8-11:1</span>
+                    <div class="roi-label">Zwrot z inwestycji</div>
+                </div>
+                <div class="roi-item">
+                    <span class="roi-value">15%</span>
+                    <div class="roi-label">Wzrost produktywności</div>
+                </div>
+                <div class="roi-item">
+                    <span class="roi-value">22.5%</span>
+                    <div class="roi-label">Redukcja depresji</div>
+                </div>
+                <div class="roi-item">
+                    <span class="roi-value">0.5t CO₂</span>
+                    <div class="roi-label">Redukcja/pracownik/rok</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wykres 1: Produktywność
+        const ctx1 = document.getElementById('productivityChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Produktywność', 'Redukcja błędów', 'Morale zespołu', 'Energia'],
+                datasets: [{
+                    label: 'Wzrost (%)',
+                    data: [15, 27, 51, 89],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(76, 175, 80, 0.8)',
+                        'rgba(139, 195, 74, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(118, 75, 162, 1)',
+                        'rgba(76, 175, 80, 1)',
+                        'rgba(139, 195, 74, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Wpływ na wskaźniki produktywności',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Wykres 2: Zdrowie psychiczne
+        const ctx2 = document.getElementById('mentalHealthChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Redukcja depresji', 'Redukcja lęku', 'Mniej leków', 'Poprawa pamięci'],
+                datasets: [{
+                    data: [22.5, 21.9, 15.1, 17.5],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.8)',
+                        'rgba(54, 162, 235, 0.8)',
+                        'rgba(255, 206, 86, 0.8)',
+                        'rgba(75, 192, 192, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 15
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Poprawa zdrowia psychicznego (%)',
+                        font: {
+                            size: 14
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Wykres 3: Absencja
+        const ctx3 = document.getElementById('absenceChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'line',
+            data: {
+                labels: ['Przed', '3 mies.', '6 mies.', '12 mies.', '24 mies.'],
+                datasets: [{
+                    label: 'Nieaktywni',
+                    data: [12.3, 12.1, 11.9, 11.8, 11.7],
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4
+                }, {
+                    label: 'Rowerzyści',
+                    data: [12.3, 10.5, 9.2, 8.1, 7.8],
+                    borderColor: 'rgba(76, 175, 80, 1)',
+                    backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Dni chorobowe rocznie',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 6,
+                        ticks: {
+                            callback: function(value) {
+                                return value + ' dni';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Wykres 4: Motywacja
+        const ctx4 = document.getElementById('motivationChart').getContext('2d');
+        new Chart(ctx4, {
+            type: 'radar',
+            data: {
+                labels: ['Motywacja', 'Produktywność', 'Dobrostan', 'Zaangażowanie', 'Satysfakcja'],
+                datasets: [{
+                    label: 'Rowerzyści',
+                    data: [15, 10, 9, 12, 8],
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: 'rgba(102, 126, 234, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(102, 126, 234, 1)'
+                }, {
+                    label: 'Grupa kontrolna',
+                    data: [0, 0, 0, 0, 0],
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    borderDash: [5, 5]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Wzrost wskaźników motywacji (%)',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 20,
+                        ticks: {
+                            callback: function(value) {
+                                return '+' + value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
